@@ -2,6 +2,8 @@
   "pima": {
     "nom": "Pima Indians Diabetes",
     "maladie": "Diabète",
+    "categorie": "Diabète",
+    "article": "D9",
     "source": "UCI / Kaggle",
     "tache": "binaire",
     "num": [
@@ -18,6 +20,8 @@
     ],
     "binaires": [],
     "cat": [],
+    "fuite": [],
+    "ids": [],
     "remarque": "",
     "classes": {},
     "n_train": 614,
@@ -26,6 +30,8 @@
   "heart": {
     "nom": "Heart Disease (Kaggle)",
     "maladie": "Cœur",
+    "categorie": "Cœur",
+    "article": "D2",
     "source": "Kaggle / UCI Cleveland",
     "tache": "binaire",
     "num": [
@@ -48,6 +54,8 @@
       "slope",
       "thal"
     ],
+    "fuite": [],
+    "ids": [],
     "remarque": "",
     "classes": {},
     "n_train": 241,
@@ -56,6 +64,8 @@
   "ilpd": {
     "nom": "ILPD (Indian Liver Patient)",
     "maladie": "Foie",
+    "categorie": "Foie",
+    "article": "D6",
     "source": "UCI",
     "tache": "binaire",
     "num": [
@@ -75,6 +85,8 @@
       "Gender"
     ],
     "cat": [],
+    "fuite": [],
+    "ids": [],
     "remarque": "",
     "classes": {},
     "n_train": 456,
@@ -83,6 +95,8 @@
   "ckd": {
     "nom": "Chronic Kidney Disease",
     "maladie": "Rein",
+    "categorie": "Rein",
+    "article": "D12",
     "source": "UCI",
     "tache": "binaire",
     "num": [
@@ -116,6 +130,8 @@
       "ane"
     ],
     "cat": [],
+    "fuite": [],
+    "ids": [],
     "remarque": "",
     "classes": {},
     "n_train": 320,
@@ -124,6 +140,8 @@
   "wdbc": {
     "nom": "Breast Cancer Wisconsin (Diagnostic)",
     "maladie": "Sein",
+    "categorie": "Sein",
+    "article": null,
     "source": "UCI (via scikit-learn)",
     "tache": "binaire",
     "num": [
@@ -161,6 +179,8 @@
     "log": [],
     "binaires": [],
     "cat": [],
+    "fuite": [],
+    "ids": [],
     "remarque": "",
     "classes": {},
     "n_train": 455,
@@ -169,6 +189,8 @@
   "wbc_original": {
     "nom": "Breast Cancer Wisconsin (Original)",
     "maladie": "Sein",
+    "categorie": "Sein",
+    "article": null,
     "source": "UCI (via R MASS)",
     "tache": "binaire",
     "num": [
@@ -185,6 +207,8 @@
     "log": [],
     "binaires": [],
     "cat": [],
+    "fuite": [],
+    "ids": [],
     "remarque": "",
     "classes": {},
     "n_train": 552,
@@ -193,6 +217,8 @@
   "breast_ljubljana": {
     "nom": "Breast Cancer (Ljubljana)",
     "maladie": "Sein (récidive)",
+    "categorie": "Sein",
+    "article": null,
     "source": "UCI",
     "tache": "binaire",
     "num": [
@@ -211,6 +237,8 @@
       "menopause",
       "breast_quad"
     ],
+    "fuite": [],
+    "ids": [],
     "remarque": "",
     "classes": {},
     "n_train": 228,
@@ -219,6 +247,8 @@
   "hepatitis": {
     "nom": "Hepatitis",
     "maladie": "Foie (survie)",
+    "categorie": "Foie",
+    "article": null,
     "source": "UCI",
     "tache": "binaire",
     "num": [
@@ -247,6 +277,8 @@
       "HISTOLOGY"
     ],
     "cat": [],
+    "fuite": [],
+    "ids": [],
     "remarque": "",
     "classes": {},
     "n_train": 124,
@@ -255,13 +287,16 @@
   "heart_failure": {
     "nom": "Heart Failure Clinical Records",
     "maladie": "Cœur (décès)",
+    "categorie": "Cœur",
+    "article": "D4",
     "source": "UCI",
     "tache": "binaire",
     "num": [
       "age",
       "ejection_fraction",
       "platelets",
-      "serum_sodium"
+      "serum_sodium",
+      "time"
     ],
     "log": [
       "creatinine_phosphokinase",
@@ -275,6 +310,10 @@
       "smoking"
     ],
     "cat": [],
+    "fuite": [
+      "time"
+    ],
+    "ids": [],
     "remarque": "",
     "classes": {},
     "n_train": 239,
@@ -283,6 +322,8 @@
   "early_diabetes": {
     "nom": "Early Stage Diabetes Risk",
     "maladie": "Diabète",
+    "categorie": "Diabète",
+    "article": "D8",
     "source": "UCI (via R MLDataR)",
     "tache": "binaire",
     "num": [
@@ -307,6 +348,8 @@
       "Obesity"
     ],
     "cat": [],
+    "fuite": [],
+    "ids": [],
     "remarque": "",
     "classes": {},
     "n_train": 416,
@@ -315,6 +358,8 @@
   "heart_918": {
     "nom": "Heart Failure Prediction (918)",
     "maladie": "Cœur",
+    "categorie": "Cœur",
+    "article": null,
     "source": "Kaggle (via R MLDataR)",
     "tache": "binaire",
     "num": [
@@ -334,6 +379,8 @@
     "cat": [
       "RestingECG"
     ],
+    "fuite": [],
+    "ids": [],
     "remarque": "",
     "classes": {},
     "n_train": 734,
@@ -342,6 +389,8 @@
   "stroke": {
     "nom": "Stroke Prediction",
     "maladie": "AVC",
+    "categorie": "AVC",
+    "article": null,
     "source": "Kaggle (via R MLDataR)",
     "tache": "binaire",
     "num": [
@@ -361,6 +410,8 @@
       "bmi_manquant"
     ],
     "cat": [],
+    "fuite": [],
+    "ids": [],
     "remarque": "",
     "classes": {},
     "n_train": 4087,
@@ -369,6 +420,8 @@
   "thyroid": {
     "nom": "Thyroid (hypothyroid)",
     "maladie": "Thyroïde",
+    "categorie": "Thyroïde",
+    "article": null,
     "source": "UCI (Garavan)",
     "tache": "multiclasse (3)",
     "num": [
@@ -401,6 +454,8 @@
     "cat": [
       "referral_source"
     ],
+    "fuite": [],
+    "ids": [],
     "remarque": "",
     "classes": {
       "0": "négatif",
@@ -413,6 +468,8 @@
   "dermatology": {
     "nom": "Dermatology",
     "maladie": "Peau",
+    "categorie": "Peau",
+    "article": "D16",
     "source": "UCI",
     "tache": "multiclasse (6)",
     "num": [
@@ -455,6 +512,8 @@
       "family_history"
     ],
     "cat": [],
+    "fuite": [],
+    "ids": [],
     "remarque": "",
     "classes": {
       "0": "psoriasis",
@@ -470,6 +529,8 @@
   "lymphography": {
     "nom": "Lymphography",
     "maladie": "Système lymphatique",
+    "categorie": "Lymphe",
+    "article": null,
     "source": "UCI",
     "tache": "binaire",
     "num": [
@@ -497,6 +558,8 @@
       "changes_in_stru",
       "special_forms"
     ],
+    "fuite": [],
+    "ids": [],
     "remarque": "",
     "classes": {},
     "n_train": 113,
@@ -505,6 +568,8 @@
   "haberman": {
     "nom": "Haberman's Survival",
     "maladie": "Sein (survie)",
+    "categorie": "Sein",
+    "article": null,
     "source": "UCI",
     "tache": "binaire",
     "num": [
@@ -516,6 +581,8 @@
     ],
     "binaires": [],
     "cat": [],
+    "fuite": [],
+    "ids": [],
     "remarque": "",
     "classes": {},
     "n_train": 244,
@@ -524,6 +591,8 @@
   "parkinson": {
     "nom": "Parkinson's Disease (voix)",
     "maladie": "Parkinson",
+    "categorie": "Neurologie",
+    "article": null,
     "source": "UCI (via R modeldata)",
     "tache": "binaire",
     "num": [
@@ -1283,6 +1352,8 @@
       "gender"
     ],
     "cat": [],
+    "fuite": [],
+    "ids": [],
     "remarque": "",
     "classes": {},
     "n_train": 201,
@@ -1291,6 +1362,8 @@
   "alzheimer": {
     "nom": "Alzheimer's Disease (biomarqueurs)",
     "maladie": "Alzheimer",
+    "categorie": "Neurologie",
+    "article": null,
     "source": "modeldata (Craig-Schapiro 2011)",
     "tache": "binaire",
     "num": [
@@ -1430,9 +1503,344 @@
     "cat": [
       "Genotype"
     ],
+    "fuite": [],
+    "ids": [],
     "remarque": "",
     "classes": {},
     "n_train": 266,
     "n_test": 67
+  },
+  "heart_comprehensive": {
+    "nom": "Heart Disease Dataset (Comprehensive, 1190)",
+    "maladie": "Cœur",
+    "categorie": "Cœur",
+    "article": "D1",
+    "source": "Kaggle",
+    "tache": "binaire",
+    "num": [
+      "age",
+      "resting_bp",
+      "cholesterol",
+      "max_heart_rate",
+      "oldpeak"
+    ],
+    "log": [],
+    "binaires": [
+      "sex",
+      "fasting_blood_sugar",
+      "exercise_angina",
+      "chol_manquant"
+    ],
+    "cat": [
+      "chest_pain_type",
+      "resting_ecg",
+      "st_slope"
+    ],
+    "fuite": [],
+    "ids": [],
+    "remarque": "272 doublons exacts conservés (comme l'article)",
+    "classes": {},
+    "n_train": 952,
+    "n_test": 238
+  },
+  "heart_1025": {
+    "nom": "Heart Disease Dataset (Lapp, 1025)",
+    "maladie": "Cœur",
+    "categorie": "Cœur",
+    "article": "D3",
+    "source": "Kaggle",
+    "tache": "binaire",
+    "num": [
+      "age",
+      "trestbps",
+      "chol",
+      "thalach",
+      "oldpeak",
+      "ca"
+    ],
+    "log": [],
+    "binaires": [
+      "sex",
+      "fbs",
+      "exang"
+    ],
+    "cat": [
+      "cp",
+      "restecg",
+      "slope",
+      "thal"
+    ],
+    "fuite": [],
+    "ids": [],
+    "remarque": "723 doublons exacts (≈ 302 patients distincts, ceux de Heart) conservés comme dans l'article ; cible inversée",
+    "classes": {},
+    "n_train": 820,
+    "n_test": 205
+  },
+  "bupa": {
+    "nom": "BUPA Liver Disorders",
+    "maladie": "Foie",
+    "categorie": "Foie",
+    "article": "D5",
+    "source": "UCI",
+    "tache": "binaire",
+    "num": [
+      "mcv",
+      "drinks"
+    ],
+    "log": [
+      "alkphos",
+      "sgpt",
+      "sgot",
+      "gammagt"
+    ],
+    "binaires": [],
+    "cat": [],
+    "fuite": [],
+    "ids": [],
+    "remarque": "cible = champ 'selector' (partage train/test d'origine), comme dans l'article ; pas un diagnostic",
+    "classes": {},
+    "n_train": 276,
+    "n_test": 69
+  },
+  "covid_liver": {
+    "nom": "COVID-19 Effect on Liver Cancer",
+    "maladie": "Foie",
+    "categorie": "Foie",
+    "article": "D7",
+    "source": "Kaggle",
+    "tache": "binaire",
+    "num": [
+      "Month",
+      "Age",
+      "Size",
+      "Survival_fromMDM",
+      "Time_diagnosis_1st_Tx",
+      "PS",
+      "Time_MDM_1st_treatment",
+      "Time_decisiontotreat_1st_treatment",
+      "Months_from_last_surveillance"
+    ],
+    "log": [],
+    "binaires": [
+      "Bleed",
+      "Gender",
+      "Cirrhosis",
+      "Alive_Dead",
+      "Surveillance_programme",
+      "Date_incident_surveillance_scan",
+      "Prev_known_cirrhosis",
+      "pandemie"
+    ],
+    "cat": [
+      "Mode_Presentation",
+      "Etiology",
+      "HCC_TNM_Stage",
+      "HCC_BCLC_Stage",
+      "ICC_TNM_Stage",
+      "Treatment_grps",
+      "Type_of_incidental_finding",
+      "Surveillance_effectiveness",
+      "Mode_of_surveillance_detection"
+    ],
+    "fuite": [
+      "Bleed",
+      "Etiology",
+      "Cirrhosis",
+      "HCC_TNM_Stage",
+      "HCC_BCLC_Stage",
+      "ICC_TNM_Stage",
+      "Treatment_grps",
+      "Survival_fromMDM",
+      "Alive_Dead",
+      "Type_of_incidental_finding",
+      "Surveillance_programme",
+      "Surveillance_effectiveness",
+      "Mode_of_surveillance_detection",
+      "Time_diagnosis_1st_Tx",
+      "Date_incident_surveillance_scan",
+      "Time_MDM_1st_treatment",
+      "Time_decisiontotreat_1st_treatment",
+      "Months_from_last_surveillance"
+    ],
+    "ids": [],
+    "remarque": "cible prévisible par la seule présence des stades HCC/ICC : variables 'fuite' à retirer en version corrigée",
+    "classes": {},
+    "n_train": 360,
+    "n_test": 90
+  },
+  "diabetes_2019": {
+    "nom": "Diabetes Dataset 2019",
+    "maladie": "Diabète",
+    "categorie": "Diabète",
+    "article": "D10",
+    "source": "Kaggle",
+    "tache": "binaire",
+    "num": [
+      "Age",
+      "PhysicallyActive",
+      "BMI",
+      "Sleep",
+      "SoundSleep",
+      "JunkFood",
+      "Stress",
+      "BPLevel",
+      "Pregnancies"
+    ],
+    "log": [],
+    "binaires": [
+      "Gender",
+      "UrinationFreq",
+      "Family_Diabetes",
+      "highBP",
+      "Smoking",
+      "Alcohol",
+      "RegularMedicine",
+      "Pdiabetes"
+    ],
+    "cat": [],
+    "fuite": [],
+    "ids": [],
+    "remarque": "632 doublons exacts conservés (comme l'article)",
+    "classes": {},
+    "n_train": 760,
+    "n_test": 191
+  },
+  "retinopathy": {
+    "nom": "Diabetic Retinopathy Debrecen",
+    "maladie": "Diabète",
+    "categorie": "Diabète",
+    "article": "D11",
+    "source": "UCI",
+    "tache": "binaire",
+    "num": [
+      "ma_1",
+      "ma_2",
+      "ma_3",
+      "ma_4",
+      "ma_5",
+      "ma_6",
+      "dist_macula_papille",
+      "diametre_papille"
+    ],
+    "log": [
+      "exu_1",
+      "exu_2",
+      "exu_3",
+      "exu_4",
+      "exu_5",
+      "exu_6",
+      "exu_7",
+      "exu_8"
+    ],
+    "binaires": [
+      "qualite",
+      "pre_depistage",
+      "am_fm"
+    ],
+    "cat": [],
+    "fuite": [],
+    "ids": [],
+    "remarque": "",
+    "classes": {},
+    "n_train": 920,
+    "n_test": 231
+  },
+  "ckd_13": {
+    "nom": "Chronic Kidney Disease (13 variables)",
+    "maladie": "Rein",
+    "categorie": "Rein",
+    "article": "D13",
+    "source": "Kaggle",
+    "tache": "binaire",
+    "num": [
+      "Bp",
+      "Sg",
+      "Al",
+      "Su",
+      "Sod",
+      "Pot",
+      "Hemo",
+      "Wbcc",
+      "Rbcc"
+    ],
+    "log": [
+      "Bu",
+      "Sc"
+    ],
+    "binaires": [
+      "Rbc",
+      "Htn"
+    ],
+    "cat": [],
+    "fuite": [],
+    "ids": [],
+    "remarque": "manquants déjà imputés par l'auteur Kaggle sur tout le jeu",
+    "classes": {},
+    "n_train": 320,
+    "n_test": 80
+  },
+  "kidney_stone": {
+    "nom": "Kidney Stone Prediction (urine)",
+    "maladie": "Rein",
+    "categorie": "Rein",
+    "article": "D14",
+    "source": "Kaggle",
+    "tache": "binaire",
+    "num": [
+      "gravity",
+      "ph",
+      "osmo",
+      "cond",
+      "urea",
+      "calc"
+    ],
+    "log": [],
+    "binaires": [],
+    "cat": [],
+    "fuite": [],
+    "ids": [],
+    "remarque": "",
+    "classes": {},
+    "n_train": 72,
+    "n_test": 18
+  },
+  "ham10000": {
+    "nom": "Skin Cancer MNIST: HAM10000 (métadonnées)",
+    "maladie": "Peau",
+    "categorie": "Peau",
+    "article": "D15",
+    "source": "Kaggle (Tschandl et al. 2018)",
+    "tache": "multiclasse (7)",
+    "num": [
+      "age"
+    ],
+    "log": [],
+    "binaires": [
+      "sex"
+    ],
+    "cat": [
+      "dx_type",
+      "localization"
+    ],
+    "fuite": [
+      "dx_type"
+    ],
+    "ids": [
+      "lesion_id",
+      "image_id"
+    ],
+    "remarque": "plusieurs images par lésion (découpage par lésion conseillé) ; dx_type = mode de confirmation du diagnostic",
+    "classes": {
+      "0": "nv – naevus",
+      "1": "bkl – kératose bénigne",
+      "2": "df – dermatofibrome",
+      "3": "vasc – lésion vasculaire",
+      "4": "akiec – kératose actinique",
+      "5": "bcc – carcinome basocellulaire",
+      "6": "mel – mélanome"
+    },
+    "n_train": 8012,
+    "n_test": 2003
   }
 }

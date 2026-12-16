@@ -1,17 +1,20 @@
 # Projet 2 – Apprentissage ensembliste pour la prédiction de maladies
 
 Étude comparative des méthodes ensemblistes (Bagging, Random Forest, Extra Trees, AdaBoost,
-Gradient Boosting, XGBoost, LightGBM, CatBoost, Voting, Stacking) sur 18 jeux de données médicaux,
+Gradient Boosting, XGBoost, LightGBM, CatBoost, Voting, Stacking) sur 27 jeux de données médicaux,
 d'après *A Comparative Evaluation of Machine Learning Ensemble Approaches for Disease Prediction
 Using Multiple Datasets* (2024), doi:10.1007/s12553-024-00835-w.
+
+L'étude reprend **les 16 jeux de l'article et ses 5 catégories de maladies** (cœur, foie, diabète, rein, peau) pour reproduire ses résultats, puis ajoute 11 jeux et 5 catégories (sein, AVC, thyroïde, lymphe, neurologie). Le détail de chaque jeu est dans [`DATASETS.md`](DATASETS.md).
 
 ## Contenu
 
 | Élément | Rôle |
 |---|---|
 | `01_comprehension_preparation_donnees.ipynb` | Compréhension des données et préparation (nettoyage spécifique + pipeline commun) |
-| `data/raw/` | Fichiers bruts des 18 jeux (téléchargés automatiquement s'ils manquent) |
-| `data/processed/` | Jeux nettoyés avec découpage train/test figé, `metadonnees.json`, `meta_caracteristiques.csv` (générés par le notebook) |
+| `data/raw/` | Fichiers bruts des 27 jeux : les 18 d'origine (téléchargés automatiquement s'ils manquent) et les 9 jeux de l'article préfixés `dNN_` (Kaggle / UCI, téléchargés à la main et versionnés) |
+| `data/processed/` | Jeux nettoyés avec découpage train/test figé, `metadonnees.json` (rôles des colonnes, catégorie de maladie, identifiant D1–D16 de l'article, variables fuyantes), `meta_caracteristiques.csv` (générés par le notebook) |
+| `DATASETS.md` | Fiche de chaque jeu : source, préparation, problèmes relevés |
 | `requirements.txt` | Dépendances Python |
 
 ## Installation et exécution (Visual Studio Code)

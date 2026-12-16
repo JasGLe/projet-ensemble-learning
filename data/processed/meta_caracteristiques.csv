@@ -1,19 +1,28 @@
-clé,jeu,maladie,tâche,n,p,p/n,num,binaires,catég.,%_manquants,lignes_incomplètes_%,doublons,classe_min_%,ratio_déséq.,assoc_max,assoc_moy_top5
-pima,Pima Indians Diabetes,Diabète,binaire,768,8,0.01,8,0,0,10.61,49.0,0,34.9,1.87,0.49,0.32
-heart,Heart Disease (Kaggle),Cœur,binaire,302,13,0.043,6,3,4,0.15,2.0,0,45.7,1.19,0.53,0.48
-ilpd,ILPD (Indian Liver Patient),Foie,binaire,570,10,0.018,9,1,0,0.07,0.7,0,28.8,2.48,0.25,0.2
-ckd,Chronic Kidney Disease,Rein,binaire,400,24,0.06,14,10,0,10.54,60.5,0,37.5,1.67,0.79,0.74
-wdbc,Breast Cancer Wisconsin (Diagnostic),Sein,binaire,569,30,0.053,30,0,0,0.0,0.0,0,37.3,1.68,0.79,0.77
-wbc_original,Breast Cancer Wisconsin (Original),Sein,binaire,691,9,0.013,9,0,0,0.26,2.3,228,34.4,1.9,0.88,0.84
-breast_ljubljana,Breast Cancer (Ljubljana),Sein (récidive),binaire,286,9,0.031,4,3,2,0.35,3.1,14,29.7,2.36,0.33,0.26
-hepatitis,Hepatitis,Foie (survie),binaire,155,19,0.123,6,13,0,5.67,48.4,0,20.6,3.84,0.5,0.45
-heart_failure,Heart Failure Clinical Records,Cœur (décès),binaire,299,11,0.037,6,5,0,0.0,0.0,0,32.1,2.11,0.29,0.22
-early_diabetes,Early Stage Diabetes Risk,Diabète,binaire,520,16,0.031,1,15,0,0.0,0.0,269,38.5,1.6,0.67,0.53
-heart_918,Heart Failure Prediction (918),Cœur,binaire,918,10,0.011,5,4,1,1.88,18.7,0,44.7,1.24,0.49,0.38
-stroke,Stroke Prediction,AVC,binaire,5109,10,0.002,3,7,0,0.39,3.9,0,4.9,19.52,0.25,0.16
-thyroid,Thyroid (hypothyroid),Thyroïde,multiclasse (3),3772,22,0.006,6,15,1,2.76,30.0,61,2.6,35.89,0.6,0.34
-dermatology,Dermatology,Peau,multiclasse (6),366,34,0.093,33,1,0,0.06,2.2,0,5.5,5.6,0.57,0.57
-lymphography,Lymphography,Système lymphatique,binaire,142,18,0.127,3,9,6,0.0,0.0,0,43.0,1.33,0.61,0.49
-haberman,Haberman's Survival,Sein (survie),binaire,306,3,0.01,3,0,0,0.0,0.0,17,26.5,2.78,0.29,0.12
-parkinson,Parkinson's Disease (voix),Parkinson,binaire,252,751,2.98,750,1,0,0.0,0.0,0,25.4,2.94,0.43,0.42
-alzheimer,Alzheimer's Disease (biomarqueurs),Alzheimer,binaire,333,130,0.39,128,1,1,0.0,0.0,0,27.3,2.66,0.45,0.37
+clé,article,catégorie,jeu,tâche,n,p,p/n,num,binaires,catég.,%_manquants,lignes_incomplètes_%,doublons,classe_min_%,ratio_déséq.,assoc_max,assoc_moy_top5
+heart_comprehensive,D1,Cœur,"Heart Disease Dataset (Comprehensive, 1190)",binaire,1190,12,0.01,5,4,3,1.22,14.5,272,47.1,1.12,0.57,0.48
+heart,D2,Cœur,Heart Disease (Kaggle),binaire,302,13,0.043,6,3,4,0.15,2.0,0,45.7,1.19,0.53,0.48
+heart_1025,D3,Cœur,"Heart Disease Dataset (Lapp, 1025)",binaire,1025,13,0.013,6,3,4,0.19,2.4,723,48.7,1.05,0.52,0.48
+heart_failure,D4,Cœur,Heart Failure Clinical Records,binaire,299,12,0.04,7,5,0,0.0,0.0,0,32.1,2.11,0.53,0.31
+heart_918,ajouté,Cœur,Heart Failure Prediction (918),binaire,918,10,0.011,5,4,1,1.88,18.7,0,44.7,1.24,0.49,0.38
+bupa,D5,Foie,BUPA Liver Disorders,binaire,345,6,0.017,6,0,0,0.0,0.0,4,42.0,1.38,0.16,0.11
+ilpd,D6,Foie,ILPD (Indian Liver Patient),binaire,570,10,0.018,9,1,0,0.07,0.7,0,28.8,2.48,0.25,0.2
+covid_liver,D7,Foie,COVID-19 Effect on Liver Cancer,binaire,450,26,0.058,9,8,9,33.28,100.0,0,31.1,2.21,1.0,1.0
+hepatitis,ajouté,Foie,Hepatitis,binaire,155,19,0.123,6,13,0,5.67,48.4,0,20.6,3.84,0.5,0.45
+early_diabetes,D8,Diabète,Early Stage Diabetes Risk,binaire,520,16,0.031,1,15,0,0.0,0.0,269,38.5,1.6,0.67,0.53
+pima,D9,Diabète,Pima Indians Diabetes,binaire,768,8,0.01,8,0,0,10.61,49.0,0,34.9,1.87,0.49,0.32
+diabetes_2019,D10,Diabète,Diabetes Dataset 2019,binaire,951,17,0.018,9,8,0,0.28,4.8,632,28.0,2.58,0.6,0.46
+retinopathy,D11,Diabète,Diabetic Retinopathy Debrecen,binaire,1151,19,0.017,16,3,0,0.0,0.0,5,46.9,1.13,0.29,0.24
+ckd,D12,Rein,Chronic Kidney Disease,binaire,400,24,0.06,14,10,0,10.54,60.5,0,37.5,1.67,0.79,0.74
+ckd_13,D13,Rein,Chronic Kidney Disease (13 variables),binaire,400,13,0.033,11,2,0,0.0,0.0,0,37.5,1.67,0.73,0.67
+kidney_stone,D14,Rein,Kidney Stone Prediction (urine),binaire,90,6,0.067,6,0,0,0.0,0.0,0,50.0,1.0,0.46,0.25
+ham10000,D15,Peau,Skin Cancer MNIST: HAM10000 (métadonnées),multiclasse (7),10015,4,0.0,1,1,2,0.97,2.9,8603,1.1,58.3,0.48,0.29
+dermatology,D16,Peau,Dermatology,multiclasse (6),366,34,0.093,33,1,0,0.06,2.2,0,5.5,5.6,0.57,0.57
+wdbc,ajouté,Sein,Breast Cancer Wisconsin (Diagnostic),binaire,569,30,0.053,30,0,0,0.0,0.0,0,37.3,1.68,0.79,0.77
+wbc_original,ajouté,Sein,Breast Cancer Wisconsin (Original),binaire,691,9,0.013,9,0,0,0.26,2.3,228,34.4,1.9,0.88,0.84
+breast_ljubljana,ajouté,Sein,Breast Cancer (Ljubljana),binaire,286,9,0.031,4,3,2,0.35,3.1,14,29.7,2.36,0.33,0.26
+haberman,ajouté,Sein,Haberman's Survival,binaire,306,3,0.01,3,0,0,0.0,0.0,17,26.5,2.78,0.29,0.12
+stroke,ajouté,AVC,Stroke Prediction,binaire,5109,10,0.002,3,7,0,0.39,3.9,0,4.9,19.52,0.25,0.16
+thyroid,ajouté,Thyroïde,Thyroid (hypothyroid),multiclasse (3),3772,22,0.006,6,15,1,2.76,30.0,61,2.6,35.89,0.6,0.34
+lymphography,ajouté,Lymphe,Lymphography,binaire,142,18,0.127,3,9,6,0.0,0.0,0,43.0,1.33,0.61,0.49
+parkinson,ajouté,Neurologie,Parkinson's Disease (voix),binaire,252,751,2.98,750,1,0,0.0,0.0,0,25.4,2.94,0.43,0.42
+alzheimer,ajouté,Neurologie,Alzheimer's Disease (biomarqueurs),binaire,333,130,0.39,128,1,1,0.0,0.0,0,27.3,2.66,0.45,0.37

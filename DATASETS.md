@@ -1,6 +1,6 @@
 # Jeux de données du projet 2 – Apprentissage ensembliste pour la prédiction de maladies
 
-Ce document recense les **18 jeux de données** utilisés dans le notebook `01_comprehension_preparation_donnees.ipynb`. Pour chacun : source officielle, fichier réellement utilisé, description, chiffres clés et préparation appliquée.
+Ce document recense les **27 jeux de données** (les 16 de l'article de référence et 11 ajoutés) utilisés dans le notebook `01_comprehension_preparation_donnees.ipynb`. Pour chacun : source officielle, fichier réellement utilisé, description, chiffres clés et préparation appliquée.
 
 **Conventions communes**
 - La variable à prédire s'appelle toujours `cible` ; **1 = état pathologique** (malade, décès, récidive…).
@@ -12,28 +12,41 @@ Ce document recense les **18 jeux de données** utilisés dans le notebook `01_c
 
 ## Vue d'ensemble
 
-| # | Jeu | Maladie | Tâche | Patients (brut → nettoyé) | Variables | Classe min. | Ratio déséq. | % manquants | Train / test |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | Pima Indians Diabetes | Diabète | binaire | 768 → 768 | 8 | 34,9 % | 1,87 | 10,6 % | 614 / 154 |
-| 2 | Heart Disease (Kaggle) | Cœur | binaire | 303 → 302 | 13 | 45,7 % | 1,19 | 0,15 % | 241 / 61 |
-| 3 | ILPD – Indian Liver Patient | Foie | binaire | 583 → 570 | 10 | 28,8 % | 2,48 | 0,07 % | 456 / 114 |
-| 4 | Chronic Kidney Disease | Rein | binaire | 400 → 400 | 24 | 37,5 % | 1,67 | 10,5 % | 320 / 80 |
-| 5 | Breast Cancer Wisconsin (Diagnostic) | Sein | binaire | 569 → 569 | 30 | 37,3 % | 1,68 | 0 % | 455 / 114 |
-| 6 | Breast Cancer Wisconsin (Original) | Sein | binaire | 699 → 691 | 9 | 34,4 % | 1,90 | 0,26 % | 552 / 139 |
-| 7 | Breast Cancer (Ljubljana) | Sein (récidive) | binaire | 286 → 286 | 9 | 29,7 % | 2,36 | 0,35 % | 228 / 58 |
-| 8 | Hepatitis | Foie (survie) | binaire | 155 → 155 | 19 | 20,6 % | 3,84 | 5,7 % | 124 / 31 |
-| 9 | Heart Failure Clinical Records | Cœur (décès) | binaire | 299 → 299 | 11 | 32,1 % | 2,11 | 0 % | 239 / 60 |
-| 10 | Early Stage Diabetes Risk | Diabète | binaire | 520 → 520 | 16 | 38,5 % | 1,60 | 0 % | 416 / 104 |
-| 11 | Heart Failure Prediction (918) | Cœur | binaire | 918 → 918 | 10 | 44,7 % | 1,24 | 1,9 % | 734 / 184 |
-| 12 | Stroke Prediction | AVC | binaire | 5 110 → 5 109 | 10 | 4,9 % | 19,5 | 0,39 % | 4 087 / 1 022 |
-| 13 | Thyroid (hypothyroid) | Thyroïde | multiclasse (3) | 3 772 → 3 772 | 22 | 2,6 % | 35,9 | 2,8 % | 3 017 / 755 |
-| 14 | Dermatology | Peau | multiclasse (6) | 366 → 366 | 34 | 5,5 % | 5,6 | 0,06 % | 292 / 74 |
-| 15 | Lymphography | Système lymphatique | binaire | 148 → 142 | 18 | 43,0 % | 1,33 | 0 % | 113 / 29 |
-| 16 | Haberman's Survival | Sein (survie) | binaire | 306 → 306 | 3 | 26,5 % | 2,78 | 0 % | 244 / 62 |
-| 17 | Parkinson's Disease (voix) | Parkinson | binaire | 252 → 252 | 751 | 25,4 % | 2,94 | 0 % | 201 / 51 |
-| 18 | Alzheimer's Disease (biomarqueurs) | Alzheimer | binaire | 333 → 333 | 130 | 27,3 % | 2,66 | 0 % | 266 / 67 |
+L'article de référence répartit ses **16 jeux** en **5 catégories de maladies** : cœur (D1–D4), foie (D5–D7), diabète (D8–D11), rein (D12–D14) et peau (D15–D16). Nous reprenons ces 16 jeux et en ajoutons 11 (colonne Article = « – »), dont 5 nouvelles catégories : sein, AVC, thyroïde, lymphe, neurologie.
 
-**Total : 15 758 patients après nettoyage, 16 tâches binaires et 2 multiclasses.**
+| Article | Catégorie | Jeu | Clé | Tâche | Lignes (brut → nettoyé) | Variables | Classe min. | Ratio déséq. | % manquants | Doublons |
+|---|---|---|---|---|---|---|---|---|---|---|
+| D1 | Cœur | Heart Disease Dataset (Comprehensive, 1190) | `heart_comprehensive` | binaire | 1 190 → 1 190 | 12 | 47,1 % | 1,12 | 1,2 % | 272 |
+| D2 | Cœur | Heart Disease (Kaggle) | `heart` | binaire | 303 → 302 | 13 | 45,7 % | 1,19 | 0,1 % | 0 |
+| D3 | Cœur | Heart Disease Dataset (Lapp, 1025) | `heart_1025` | binaire | 1 025 → 1 025 | 13 | 48,7 % | 1,05 | 0,2 % | 723 |
+| D4 | Cœur | Heart Failure Clinical Records | `heart_failure` | binaire | 299 → 299 | 12 | 32,1 % | 2,11 | 0,0 % | 0 |
+| – | Cœur | Heart Failure Prediction (918) | `heart_918` | binaire | 918 → 918 | 10 | 44,7 % | 1,24 | 1,9 % | 0 |
+| D5 | Foie | BUPA Liver Disorders | `bupa` | binaire | 345 → 345 | 6 | 42,0 % | 1,38 | 0,0 % | 4 |
+| D6 | Foie | ILPD (Indian Liver Patient) | `ilpd` | binaire | 583 → 570 | 10 | 28,8 % | 2,48 | 0,1 % | 0 |
+| D7 | Foie | COVID-19 Effect on Liver Cancer | `covid_liver` | binaire | 450 → 450 | 26 | 31,1 % | 2,21 | 33,3 % | 0 |
+| – | Foie | Hepatitis | `hepatitis` | binaire | 155 → 155 | 19 | 20,6 % | 3,84 | 5,7 % | 0 |
+| D8 | Diabète | Early Stage Diabetes Risk | `early_diabetes` | binaire | 520 → 520 | 16 | 38,5 % | 1,6 | 0,0 % | 269 |
+| D9 | Diabète | Pima Indians Diabetes | `pima` | binaire | 768 → 768 | 8 | 34,9 % | 1,87 | 10,6 % | 0 |
+| D10 | Diabète | Diabetes Dataset 2019 | `diabetes_2019` | binaire | 952 → 951 | 17 | 28,0 % | 2,58 | 0,3 % | 632 |
+| D11 | Diabète | Diabetic Retinopathy Debrecen | `retinopathy` | binaire | 1 151 → 1 151 | 19 | 46,9 % | 1,13 | 0,0 % | 5 |
+| D12 | Rein | Chronic Kidney Disease | `ckd` | binaire | 400 → 400 | 24 | 37,5 % | 1,67 | 10,5 % | 0 |
+| D13 | Rein | Chronic Kidney Disease (13 variables) | `ckd_13` | binaire | 400 → 400 | 13 | 37,5 % | 1,67 | 0,0 % | 0 |
+| D14 | Rein | Kidney Stone Prediction (urine) | `kidney_stone` | binaire | 90 → 90 | 6 | 50,0 % | 1,0 | 0,0 % | 0 |
+| D15 | Peau | Skin Cancer MNIST: HAM10000 (métadonnées) | `ham10000` | multiclasse (7) | 10 015 → 10 015 | 4 | 1,1 % | 58,3 | 1,0 % | 8 603 |
+| D16 | Peau | Dermatology | `dermatology` | multiclasse (6) | 366 → 366 | 34 | 5,5 % | 5,6 | 0,1 % | 0 |
+| – | Sein | Breast Cancer Wisconsin (Diagnostic) | `wdbc` | binaire | 569 → 569 | 30 | 37,3 % | 1,68 | 0,0 % | 0 |
+| – | Sein | Breast Cancer Wisconsin (Original) | `wbc_original` | binaire | 699 → 691 | 9 | 34,4 % | 1,9 | 0,3 % | 228 |
+| – | Sein | Breast Cancer (Ljubljana) | `breast_ljubljana` | binaire | 286 → 286 | 9 | 29,7 % | 2,36 | 0,3 % | 14 |
+| – | Sein | Haberman's Survival | `haberman` | binaire | 306 → 306 | 3 | 26,5 % | 2,78 | 0,0 % | 17 |
+| – | AVC | Stroke Prediction | `stroke` | binaire | 5 110 → 5 109 | 10 | 4,9 % | 19,52 | 0,4 % | 0 |
+| – | Thyroïde | Thyroid (hypothyroid) | `thyroid` | multiclasse (3) | 3 772 → 3 772 | 22 | 2,6 % | 35,89 | 2,8 % | 61 |
+| – | Lymphe | Lymphography | `lymphography` | binaire | 148 → 142 | 18 | 43,0 % | 1,33 | 0,0 % | 0 |
+| – | Neurologie | Parkinson's Disease (voix) | `parkinson` | binaire | 252 → 252 | 751 | 25,4 % | 2,94 | 0,0 % | 0 |
+| – | Neurologie | Alzheimer's Disease (biomarqueurs) | `alzheimer` | binaire | 333 → 333 | 130 | 27,3 % | 2,66 | 0,0 % | 0 |
+
+**Total : 31 375 lignes après nettoyage, 27 jeux (16 de l'article, 11 ajoutés), 10 catégories de maladies, 24 tâches binaires et 3 multiclasses.**
+
+**Fidélité à l'article.** Les jeux de l'article sont préparés comme lui : doublons conservés et variables fuyantes gardées. Ces dernières sont listées dans `metadonnees.json` (clé `fuite`) pour être retirées dans la version corrigée. Concerné : `heart_failure` (`time`), `covid_liver` (18 variables, dont les stades HCC/ICC) et `ham10000` (`dx_type`). Les colonnes d'identification (clé `ids`, ex. `lesion_id`) ne sont jamais des variables.
 
 ---
 
@@ -117,8 +130,8 @@ Ce document recense les **18 jeux de données** utilisés dans le notebook `01_c
 - **Description :** 299 insuffisants cardiaques (Pakistan, 2015) : âge, anémie, CPK, diabète, fraction d'éjection, hypertension, plaquettes, créatinine et sodium sériques, sexe, tabac, durée de suivi.
 - **Cible :** `DEATH_EVENT`, décès = 1 (96), survie = 0 (203).
 - **Problème relevé :** **`time` est une variable fuyante** (durée de suivi connue seulement après l'évènement : médiane de 44,5 jours chez les décédés contre 172 chez les survivants).
-- **Préparation :** `time` supprimée ; `log1p` sur la CPK et la créatinine sérique.
-- **Variables clés :** créatinine sérique (0,29), fraction d'éjection, âge.
+- **Préparation :** `time` **conservée mais déclarée `fuite`** : l'article (D4, 12 variables) l'utilise, la version corrigée la retire ; `log1p` sur la CPK et la créatinine sérique.
+- **Variables clés :** `time` (0,53, fuite), puis créatinine sérique (0,29), fraction d'éjection, âge.
 
 ## 10. Early Stage Diabetes Risk Prediction (diabète)
 - **Source officielle :** [UCI – Early Stage Diabetes Risk Prediction](https://archive.ics.uci.edu/dataset/529/early+stage+diabetes+risk+prediction+dataset)
@@ -198,11 +211,88 @@ Ce document recense les **18 jeux de données** utilisés dans le notebook `01_c
 - **Préparation :** `Genotype` en one-hot ; `male` binaire.
 - **Variables clés :** `tau` (0,45), `Ab_42`, `p_tau`. Les porteurs de l'allèle E4 sont plus fréquents chez les malades.
 
+## 19. Heart Disease Dataset (Comprehensive) – 1 190 patients (cœur, article D1)
+- **Source officielle :** [Kaggle – Heart Disease Dataset (Comprehensive)](https://www.kaggle.com/datasets/sid321axn/heart-statlog-cleveland-hungary-final), fusion des jeux UCI Cleveland, Hongrie, Suisse, Long Beach VA et Statlog
+- **Fichier utilisé :** `data/raw/d01_heart_comprehensive.csv` (téléchargé à la main)
+- **Description :** 11 variables : âge, sexe, type de douleur thoracique, tension, cholestérol, glycémie à jeun, ECG, fréquence cardiaque max, angine d'effort, dépression ST, pente ST.
+- **Cible :** `target`, maladie = 1 (629), sain = 0 (561).
+- **Problèmes relevés :** 172 cholestérols nuls (88 % de malades parmi eux), 1 tension nulle, 1 code de pente ST invalide ; **272 doublons exacts** (Statlog reprend Cleveland).
+- **Préparation :** zéros → manquants + indicateur `chol_manquant` ; type de douleur, ECG et pente ST en one-hot ; doublons conservés comme dans l'article.
+- **Variables clés :** pente ST (0,57), type de douleur (0,53), angine d'effort (0,48).
+
+## 20. Heart Disease Dataset – 1 025 lignes (cœur, article D3)
+- **Source officielle :** [Kaggle – johnsmith88/heart-disease-dataset](https://www.kaggle.com/datasets/johnsmith88/heart-disease-dataset) (Lapp, 2019)
+- **Fichier utilisé :** `data/raw/d03_heart_johnsmith.csv` (téléchargé à la main)
+- **Description :** mêmes 13 variables que le jeu 2 (Cleveland).
+- **Cible :** maladie coronarienne après inversion (1 = 499, 0 = 526).
+- **Problèmes relevés :** **723 doublons** : seulement 302 profils distincts, tous présents dans le jeu 2 ; **cible inversée** (vérifiée par rapprochement avec le fichier UCI) ; `ca = 4` (18 lignes), `thal = 0` (7 lignes).
+- **Préparation :** identique au jeu 2, mais doublons conservés (fidélité à l'article) ; 96 % des lignes de test ont un jumeau exact dans le train.
+
+## 21. BUPA Liver Disorders (foie, article D5)
+- **Source officielle :** [UCI – Liver Disorders](https://archive.ics.uci.edu/dataset/60/liver+disorders) (BUPA Medical Research, Forsyth, 1990)
+- **Fichier utilisé :** `data/raw/d05_bupa_liver.data` (+ `.names`, téléchargés à la main)
+- **Description :** 345 hommes ; 5 analyses sanguines (`mcv`, `alkphos`, `sgpt`, `sgot`, `gammagt`) et `drinks` (demi-pintes d'alcool par jour).
+- **Cible :** colonne `selector` (2 → 1 : 200 ; 1 → 0 : 145), comme dans l'article.
+- **Problème relevé :** d'après la documentation UCI, `selector` est un **champ de partage des données en deux ensembles**, pas un diagnostic (McDermott & Forsyth, 2016). Variante prévue : cible dérivée de `drinks`.
+- **Préparation :** `log1p` sur les 4 enzymes ; 4 doublons conservés.
+- **Variables clés :** toutes faibles (au plus 0,16 pour `sgot`).
+
+## 22. COVID-19 Effect on Liver Cancer Prediction (foie, article D7)
+- **Source officielle :** [Kaggle – fedesoriano/covid19-effect-on-liver-cancer-prediction-dataset](https://www.kaggle.com/datasets/fedesoriano/covid19-effect-on-liver-cancer-prediction-dataset)
+- **Fichier utilisé :** `data/raw/d07_covid_liver_cancer.csv` (encodage cp1252, téléchargé à la main)
+- **Description :** 450 patients atteints d'un cancer primitif du foie, avant et pendant la pandémie : présentation, âge, sexe, étiologie, cirrhose, taille, stades HCC et ICC, traitement, survie, surveillance (26 variables).
+- **Cible :** `Cancer`, Y = 1 (310), N = 0 (140).
+- **Problème relevé :** **fuite structurelle** : les stades HCC ne sont renseignés que pour les `Y`, le stade ICC que pour les `N`, et la plupart des variables cliniques sont vides pour les `N`. Ces 18 variables (plus traitement, survie, statut vital) sont déclarées `fuite`.
+- **Préparation :** oui/non → 0/1 ; `Year` → `pandemie` ; texte → one-hot ; toutes les colonnes gardées pour la reproduction.
+- **Variables clés :** les variables `fuite` (≈ 1,0) ; sans elles il reste 8 variables.
+
+## 23. Diabetes Dataset 2019 (diabète, article D10)
+- **Source officielle :** [Kaggle – tigganeha4/diabetes-dataset-2019](https://www.kaggle.com/datasets/tigganeha4/diabetes-dataset-2019) (Tigga & Garg, 2020)
+- **Fichier utilisé :** `data/raw/d10_diabetes_2019.csv` (téléchargé à la main)
+- **Description :** questionnaire de mode de vie de 952 personnes en Inde (17 variables).
+- **Cible :** `Diabetic`, oui = 1 (266), non = 0 (685).
+- **Problèmes relevés :** casse et espaces incohérents (`High`/`high`, `" no"`), fautes de frappe (`RegularMedicine = "o"`, `Pdiabetes = "0"`), 1 cible manquante, **632 doublons** (91 % des lignes de test ont un jumeau dans le train).
+- **Préparation :** harmonisation du texte, ligne sans cible supprimée, oui/non → 0/1, réponses à échelle (âge, activité, malbouffe, stress, tension) → ordinales 0, 1, 2… ; doublons conservés.
+- **Variables clés :** médicaments réguliers (0,60), tranche d'âge (0,57), niveau de tension (0,44).
+
+## 24. Diabetic Retinopathy Debrecen (diabète, article D11)
+- **Source officielle :** [UCI – Diabetic Retinopathy Debrecen](https://archive.ics.uci.edu/dataset/329/diabetic+retinopathy+debrecen) (Antal & Hajdu, 2014)
+- **Fichier utilisé :** `data/raw/d11_diabetic_retinopathy.arff` (téléchargé à la main)
+- **Description :** 19 variables extraites d'images de fond d'œil : qualité, pré-dépistage, micro-anévrismes à 6 seuils, 8 mesures d'exsudats, distance macula–papille, diamètre de la papille, AM/FM.
+- **Cible :** signes de rétinopathie = 1 (611), non = 0 (540).
+- **Préparation :** noms explicites ; `log1p` sur les exsudats (asymétrie jusqu'à 12).
+- **Variables clés :** micro-anévrismes (0,29) : jeu difficile (72 % au mieux dans l'article).
+
+## 25. Chronic Kidney Disease – 13 variables (rein, article D13)
+- **Source officielle :** [Kaggle – abhia1999/chronic-kidney-disease](https://www.kaggle.com/datasets/abhia1999/chronic-kidney-disease), dérivé du jeu UCI CKD (jeu 4)
+- **Fichier utilisé :** `data/raw/d13_ckd_13feat.csv` (téléchargé à la main)
+- **Description :** 13 variables : tension, densité urinaire, albumine, sucre, globules rouges urinaires, urée, créatinine, sodium, potassium, hémoglobine, globules blancs et rouges, hypertension.
+- **Cible :** `Class`, CKD = 1 (250), non = 0 (150).
+- **Problème relevé :** manquants **déjà imputés par l'auteur** sur tout le jeu (ex. `Htn = 0,37`), fuite légère impossible à défaire.
+- **Variables clés :** hémoglobine et albumine (0,73), densité urinaire (0,70).
+
+## 26. Kidney Stone Prediction (rein, article D14)
+- **Source officielle :** [Kaggle – harshghadiya/kidneystone](https://www.kaggle.com/datasets/harshghadiya/kidneystone), d'après le jeu « urine » d'Andrews & Herzberg (1985)
+- **Fichier utilisé :** `data/raw/d14_kidney_stone.csv` (téléchargé à la main)
+- **Description :** 90 analyses d'urine : densité, pH, osmolarité, conductivité, urée, calcium.
+- **Cible :** calculs d'oxalate de calcium = 1 (45), non = 0 (45).
+- **Préparation :** colonne d'index retirée.
+- **Variables clés :** calcium (0,46), densité (0,37). Très petit jeu (18 lignes de test).
+
+## 27. Skin Cancer MNIST: HAM10000 – métadonnées (peau, multiclasse, article D15)
+- **Source officielle :** [Kaggle – kmader/skin-cancer-mnist-ham10000](https://www.kaggle.com/datasets/kmader/skin-cancer-mnist-ham10000) (Tschandl et al., 2018)
+- **Fichier utilisé :** `data/raw/d15_ham10000_metadata.csv` (métadonnées seules, téléchargées à la main)
+- **Description :** 10 015 images de 7 470 lésions ; variables `dx_type`, âge, sexe, localisation ; identifiants `lesion_id`, `image_id`.
+- **Cible (7 classes) :** 0 naevus (6 705), 1 kératose bénigne (1 099), 2 dermatofibrome (115), 3 lésion vasculaire (142), 4 kératose actinique (327), 5 carcinome basocellulaire (514), 6 mélanome (1 113).
+- **Problèmes relevés :** `dx_type` = mode de confirmation du diagnostic (**fuite**, déclarée `fuite`) ; 1 956 lésions ont plusieurs images (découpage par lésion conseillé) ; `unknown` et âge 0 → manquants.
+- **Préparation :** identifiants déclarés `ids` (jamais utilisés comme variables) ; localisation et `dx_type` en one-hot.
+- **Variables clés :** âge (0,48), `dx_type` (0,39), localisation (0,22).
+
 ---
 
 ## Note sur l'accès aux fichiers
 
-Les fichiers de `data/raw/` proviennent de **copies publiques sur GitHub** (Rdatasets, jbrownlee/Datasets, renatopp/arff-datasets…) des jeux UCI et Kaggle d'origine. Ce choix permet un téléchargement automatique sans compte ni clé d'API. Dans le rapport, citer les **sources officielles** (liens « Source officielle » ci-dessus) ; les liens « Fichier utilisé » garantissent la reproductibilité.
+Les fichiers de `data/raw/` proviennent de **copies publiques sur GitHub** (Rdatasets, jbrownlee/Datasets, renatopp/arff-datasets…) des jeux UCI et Kaggle d'origine. Ce choix permet un téléchargement automatique sans compte ni clé d'API. Les 9 jeux de l'article ajoutés (fichiers `dNN_…`) viennent surtout de Kaggle, qui exige un compte : ils ont été téléchargés à la main et sont versionnés dans le dépôt. Dans le rapport, citer les **sources officielles** (liens « Source officielle » ci-dessus) ; les liens « Fichier utilisé » garantissent la reproductibilité.
 
 ## Références principales
 
@@ -212,3 +302,7 @@ Les fichiers de `data/raw/` proviennent de **copies publiques sur GitHub** (Rdat
 - Sakar, C. O. et al. (2019). A comparative analysis of speech signal processing algorithms for Parkinson's disease classification. *Applied Soft Computing*, 74, 255–263.
 - Craig-Schapiro, R. et al. (2011). Multiplexed immunoassay panel identifies novel CSF biomarkers for Alzheimer's disease diagnosis and prognosis. *PLoS ONE*, 6(4), e18850.
 - Arel-Bundock, V. *Rdatasets* – [github.com/vincentarelbundock/Rdatasets](https://github.com/vincentarelbundock/Rdatasets)
+- Mahajan, P., Uddin, S., Hajati, F., Moni, M. A. & Gide, E. (2024). A comparative evaluation of machine learning ensemble approaches for disease prediction using multiple datasets. *Health and Technology*, 14, 597–613.
+- McDermott, J. & Forsyth, R. S. (2016). Diagnosing a disorder in a classification benchmark. *Pattern Recognition Letters*, 73, 41–43.
+- Antal, B. & Hajdu, A. (2014). An ensemble-based system for automatic screening of diabetic retinopathy. *Knowledge-Based Systems*, 60, 20–27.
+- Tschandl, P., Rosendahl, C. & Kittler, H. (2018). The HAM10000 dataset, a large collection of multi-source dermatoscopic images of common pigmented skin lesions. *Scientific Data*, 5, 180161.
