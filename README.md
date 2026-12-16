@@ -12,6 +12,9 @@ L'étude reprend **les 16 jeux de l'article et ses 5 catégories de maladies** (
 | Élément | Rôle |
 |---|---|
 | `01_comprehension_preparation_donnees.ipynb` | Compréhension des données et préparation (nettoyage spécifique + pipeline commun) |
+| `02_reproduction_article.ipynb` | Reproduction de l'article : 15 variantes ensemblistes × 16 jeux, comparaison avec ses tableaux 3 et 16 et son RPI |
+| `src/` | Code partagé par les notebooks de modélisation : `ensembles.py` (les 15 variantes, dont Dagging, LogitBoost et les stackings à plusieurs niveaux), `evaluation.py` (chargement, préparation « article », métriques, RPI, résultats de l'article), `experiences.py` (GridSearchCV, évaluation, cache) |
+| `results/` | Résultats calculés (`02_reproduction_article.csv` sert de cache : le notebook 2 ne recalcule que ce qui manque) et tableaux exportés pour le rapport |
 | `data/raw/` | Fichiers bruts des 27 jeux : les 18 d'origine (téléchargés automatiquement s'ils manquent) et les 9 jeux de l'article préfixés `dNN_` (Kaggle / UCI, téléchargés à la main et versionnés) |
 | `data/processed/` | Jeux nettoyés avec découpage train/test figé, `metadonnees.json` (rôles des colonnes, catégorie de maladie, identifiant D1–D16 de l'article, variables fuyantes), `meta_caracteristiques.csv` (générés par le notebook) |
 | `DATASETS.md` | Fiche de chaque jeu : source, préparation, problèmes relevés |
@@ -31,6 +34,7 @@ L'étude reprend **les 16 jeux de l'article et ses 5 catégories de maladies** (
 
 4. Ouvrir `01_comprehension_preparation_donnees.ipynb`, choisir le noyau `.venv` (en haut à droite), puis **Run All**.
    L'exécution complète prend environ une minute.
+5. Ouvrir ensuite `02_reproduction_article.ipynb` et **Run All**. Avec le cache `results/02_reproduction_article.csv`, l'exécution prend une quinzaine de secondes ; pour tout recalculer, mettre `RECALCULER = True` (≈ 15 à 20 minutes sur 4 cœurs).
 
 Le notebook doit être lancé depuis le dossier du projet (c'est le cas par défaut dans VS Code) pour que les chemins `data/raw` et `data/processed` soient trouvés.
 
