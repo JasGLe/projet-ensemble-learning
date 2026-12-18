@@ -54,7 +54,11 @@ def charger_jeu_corrige(dossier: Path, cle: str, meta: dict):
     X = X.drop(columns=fuite)
     variables = [c for c in X.columns if c not in ids]
     complet = X.assign(cible=y.values)
-    doublons = complet.duplicated(subset=variables + ["cible"])
+    # Jeu groupé (HAM10000) : un doublon = une même lésion photographiée plusieurs fois. Deux lésions différentes
+    # peuvent avoir les mêmes métadonnées (âge, sexe, localisation) sans être des doublons : on dédoublonne
+    # donc à l'intérieur de chaque lésion, ce qui garde une image par lésion.
+    groupe = ["lesion_id"] if "lesion_id" in ids else []
+    doublons = complet.duplicated(subset=variables + ["cible"] + groupe)
     X, y = X[~doublons.values], y[~doublons.values]
     if ids and "lesion_id" in ids:
         # Découpage par groupe : 1 pli sur 5 pour le test, stratifié sur la cible
