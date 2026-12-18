@@ -1,0 +1,17 @@
+jeu,3 premières variables (SHAP),facteurs attendus,dans le top 3
+D1 Heart Disease Dataset (Compr,"st_slope, chest_pain_type, exercise_angina","st_slope, chest_pain_type, exercise_angina, oldpeak, max_heart_rate",3
+D2 Heart Disease (Kaggle),"thal, cp, slope","cp, thal, ca, oldpeak, exang",2
+"D3 Heart Disease Dataset (Lapp,","thal, ca, cp","cp, thal, ca, oldpeak, exang",3
+D4 Heart Failure Clinical Recor,"ejection_fraction, serum_creatinine, high_blood_pressure","ejection_fraction, serum_creatinine, age",2
+D5 BUPA Liver Disorders,"gammagt, sgpt, mcv","gammagt, sgpt, sgot, mcv",3
+D6 ILPD (Indian Liver Patient),"Direct_Bilirubin, Total_Bilirubin, Alkaline_Phosphotase","Total_Bilirubin, Direct_Bilirubin, Alkaline_Phosphotase, Alamine_Aminotransferase, Aspartate_Aminotransferase",3
+D7 COVID-19 Effect on Liver Can,"Prev_known_cirrhosis, Mode_Presentation, PS","Prev_known_cirrhosis, Size, PS, Mode_Presentation",3
+D8 Early Stage Diabetes Risk,"ExcessUrination, Polydipsia, Gender","ExcessUrination, Polydipsia, WeightLossSudden, Gender",3
+D9 Pima Indians Diabetes,"Glucose, BMI, Age","Glucose, BMI, Age, DiabetesPedigreeFunction",3
+D10 Diabetes Dataset 2019,"Age, RegularMedicine, BPLevel","Age, BMI, Family_Diabetes, RegularMedicine, BPLevel",3
+D11 Diabetic Retinopathy Debrece,"ma_1, ma_4, ma_2","ma_1, ma_2, ma_3, exu_1, exu_2",2
+D12 Chronic Kidney Disease,"sg, dm, htn","hemo, sg, al, sc, pcv",3
+D13 Chronic Kidney Disease (13 v,"Htn, Sg, Al","Hemo, Sg, Al, Sc, Htn",3
+D14 Kidney Stone Prediction (uri,"calc, gravity, urea","calc, gravity, urea, osmo",3
+D15 Skin Cancer MNIST: HAM10000 ,"localization, age, sex","age, localization",2
+D16 Dermatology,"clubbing_of_the_rete_ridges, fibrosis_of_the_papillary_dermis, elongation_of_the_rete_ridges","fibrosis_of_the_papillary_dermis, clubbing_of_the_rete_ridges, elongation_of_the_rete_ridges, koebner_phenomenon, spongiosis",3

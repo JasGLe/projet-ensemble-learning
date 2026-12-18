@@ -1,0 +1,28 @@
+jeu,ρ de Spearman,top 3 en commun,1re SHAP,1re permutation
+D1 Heart Disease Dataset (Compr,0.7482517482517484,1,st_slope,st_slope
+D2 Heart Disease (Kaggle),0.8243627284067155,2,thal,thal
+"D3 Heart Disease Dataset (Lapp,",0.33516483516483514,3,thal,thal
+D4 Heart Failure Clinical Recor,-0.03636363636363637,1,ejection_fraction,age
++ Heart Failure Prediction (91,0.8545454545454544,3,Angina,chol_manquant
+D5 BUPA Liver Disorders,0.7714285714285715,2,gammagt,gammagt
+D6 ILPD (Indian Liver Patient),0.8787878787878788,3,Direct_Bilirubin,Total_Bilirubin
+D7 COVID-19 Effect on Liver Can,0.3333333333333334,2,Prev_known_cirrhosis,Prev_known_cirrhosis
++ Hepatitis,0.3257244451159381,2,SPIDERS,SEX
+D8 Early Stage Diabetes Risk,0.31176470588235294,2,ExcessUrination,Polydipsia
+D9 Pima Indians Diabetes,0.9285714285714287,3,Glucose,Glucose
+D10 Diabetes Dataset 2019,0.6544117647058824,2,Age,Age
+D11 Diabetic Retinopathy Debrece,0.7824561403508771,3,ma_1,ma_1
+D12 Chronic Kidney Disease,0.8827951730007016,3,sg,sg
+D13 Chronic Kidney Disease (13 v,0.7586271844698093,3,Htn,Htn
+D14 Kidney Stone Prediction (uri,0.5428571428571429,2,calc,calc
+D15 Skin Cancer MNIST: HAM10000 ,1.0,3,localization,localization
+D16 Dermatology,0.529105644820228,2,clubbing_of_the_rete_ridges,koebner_phenomenon
++ Breast Cancer Wisconsin (Dia,0.8811485404477478,1,worst_texture,worst_texture
++ Breast Cancer Wisconsin (Ori,0.6166666666666666,3,cell_size_uniformity,cell_size_uniformity
++ Breast Cancer (Ljubljana),0.016666666666666666,1,deg_malig,deg_malig
++ Haberman's Survival,0.5,3,positive_nodes,positive_nodes
++ Stroke Prediction,0.709090909090909,1,age,age
++ Thyroid (hypothyroid),0.7201325170185755,2,TSH,TSH
++ Lymphography,0.42346318147698625,1,block_of_affere,special_forms
++ Parkinson's Disease (voix),0.19733846612084707,0,std_6th_delta_delta,tqwt_entropy_log_dec_26
++ Alzheimer's Disease (biomarq,0.15247092256315165,2,tau,tau
