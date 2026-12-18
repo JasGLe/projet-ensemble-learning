@@ -1,0 +1,17 @@
+,article : meilleure exactitude (%),N0 reproduction (%),"final, données corrigées (%)","final, exactitude équilibrée (%)",correction appliquée
+D1 Heart Disease Dataset (Compreh,96,92.9,88.0,87.4,doublons 
+D2 Heart Disease (Kaggle),89,85.2,86.9,86.5,
+"D3 Heart Disease Dataset (Lapp, 1",100,98.5,83.6,83.5,doublons 
+D4 Heart Failure Clinical Records,99,83.3,75.0,74.8,fuite 
+D5 BUPA Liver Disorders,82,73.9,75.4,75.0,doublons 
+D6 ILPD (Indian Liver Patient),80,73.7,73.7,76.4,
+D7 COVID-19 Effect on Liver Cance,100,98.9,87.8,89.2,fuite 
+D8 Early Stage Diabetes Risk,99,100.0,94.1,95.7,doublons 
+D9 Pima Indians Diabetes,80,75.3,76.6,76.6,
+D10 Diabetes Dataset 2019,97,96.9,81.2,78.6,doublons 
+D11 Diabetic Retinopathy Debrecen,72,74.0,74.3,74.6,doublons 
+D12 Chronic Kidney Disease,100,100.0,100.0,100.0,
+D13 Chronic Kidney Disease (13 var,100,100.0,100.0,100.0,
+D14 Kidney Stone Prediction (urine,100,72.2,72.2,72.2,
+D15 Skin Cancer MNIST: HAM10000 (m,100,72.7,39.4,28.2,doublons fuite par lésion
+D16 Dermatology,97,98.6,98.6,98.6,

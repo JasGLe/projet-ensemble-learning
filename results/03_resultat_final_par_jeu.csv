@@ -1,0 +1,28 @@
+catégorie,jeu,meilleur,exactitude équilibrée (%),F1 (%),AUC (%),rappel (%)
+Cœur,D1 Heart Disease Dataset (Compreh,N3 Cat,87.42,89.62,92.47,93.14
+Cœur,D2 Heart Disease (Kaggle),N3 CS,86.53,85.19,90.58,82.14
+Cœur,"D3 Heart Disease Dataset (Lapp, 1",N3 ET,83.5,82.14,90.69,82.14
+Cœur,D4 Heart Failure Clinical Records,N4 StackDiv,74.84,65.22,76.77,78.95
+Cœur,+ Heart Failure Prediction (918),N2 CS,86.68,88.35,91.44,89.22
+Foie,D5 BUPA Liver Disorders,N3 CS,74.96,78.48,77.59,77.5
+Foie,D6 ILPD (Indian Liver Patient),N4 Vote,76.37,78.01,78.68,67.9
+Foie,D7 COVID-19 Effect on Liver Cance,N3 CS,89.17,90.6,92.86,85.48
+Foie,+ Hepatitis,N3 Cat,86.0,63.16,92.67,100.0
+Diabète,D8 Early Stage Diabetes Risk,N3 Cat,95.71,95.52,98.93,91.43
+Diabète,D9 Pima Indians Diabetes,N3 Cat,76.59,69.7,82.02,85.19
+Diabète,D10 Diabetes Dataset 2019,N3 CS,78.62,66.67,82.07,83.33
+Diabète,D11 Diabetic Retinopathy Debrecen,N3 Cat,74.6,74.46,79.71,70.49
+Rein,D12 Chronic Kidney Disease,N1 RF,100.0,100.0,100.0,100.0
+Rein,D13 Chronic Kidney Disease (13 var,N1 RF,100.0,100.0,100.0,100.0
+Rein,D14 Kidney Stone Prediction (urine,N1 RF,72.22,76.19,80.25,88.89
+Peau,D15 Skin Cancer MNIST: HAM10000 (m,N3 ET,28.16,19.85,60.69,28.16
+Peau,D16 Dermatology,N1 ET,98.61,98.48,99.9,98.61
+Sein,+ Breast Cancer Wisconsin (Diagn,N2 CS,98.81,98.8,99.74,97.62
+Sein,+ Breast Cancer Wisconsin (Origi,N1 RF,97.85,97.92,98.8,97.92
+Sein,+ Breast Cancer (Ljubljana),N1 RF,72.44,61.54,79.17,50.0
+Sein,+ Haberman's Survival,N3 CS,60.71,44.44,68.38,50.0
+AVC,+ Stroke Prediction,N3 ET,78.84,26.06,82.05,80.0
+Thyroïde,+ Thyroid (hypothyroid),N1 RF,98.2,98.2,99.97,98.2
+Lymphe,+ Lymphography,N1 LGBM,91.67,90.91,90.69,83.33
+Neurologie,+ Parkinson's Disease (voix),N2 ET,74.29,90.0,82.19,94.74
+Neurologie,+ Alzheimer's Disease (biomarque,N2 CS,91.38,86.49,97.17,88.89
