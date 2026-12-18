@@ -15,7 +15,7 @@ Diabète,D11 Diabetic Retinopathy Debrecen,N3 Cat,74.6,74.46,79.71,70.49
 Rein,D12 Chronic Kidney Disease,N1 RF,100.0,100.0,100.0,100.0
 Rein,D13 Chronic Kidney Disease (13 var,N1 RF,100.0,100.0,100.0,100.0
 Rein,D14 Kidney Stone Prediction (urine,N1 RF,72.22,76.19,80.25,88.89
-Peau,D15 Skin Cancer MNIST: HAM10000 (m,N3 ET,28.16,19.85,60.69,28.16
+Peau,D15 Skin Cancer MNIST: HAM10000 (m,N3 ET,31.31,22.21,75.0,31.31
 Peau,D16 Dermatology,N1 ET,98.61,98.48,99.9,98.61
 Sein,+ Breast Cancer Wisconsin (Diagn,N2 CS,98.81,98.8,99.74,97.62
 Sein,+ Breast Cancer Wisconsin (Origi,N1 RF,97.85,97.92,98.8,97.92

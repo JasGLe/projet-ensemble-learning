@@ -15,7 +15,6 @@ doublons_retires,variables_retirees,decoupage,n_train,n_test,jeu,bases_stacking_
 0,0,découpage du notebook 1,320,80,ckd,"ET, RF, CS, Cat"
 0,0,découpage du notebook 1,320,80,ckd_13,"ET, LGBM, RF, CS"
 0,0,découpage du notebook 1,72,18,kidney_stone,"ET, CS, LGBM, Cat"
-8978,1,par lésion,829,208,ham10000,"CS, LGBM, ET, XGB"
 0,0,découpage du notebook 1,292,74,dermatology,"ET, XGB, CS, RF"
 0,0,découpage du notebook 1,455,114,wdbc,"CS, ET, LGBM, RF"
 228,0,nouveau découpage 80/20,370,93,wbc_original,"RF, LGBM, CS, Cat"
@@ -26,3 +25,4 @@ doublons_retires,variables_retirees,decoupage,n_train,n_test,jeu,bases_stacking_
 0,0,découpage du notebook 1,113,29,lymphography,"LGBM, CS, Cat, RF"
 0,0,découpage du notebook 1,201,51,parkinson,"Cat, CS, XGB, ET"
 0,0,découpage du notebook 1,266,67,alzheimer,"LGBM, CS, ET, Cat"
+2543,1,par lésion,5977,1495,ham10000,"XGB, CS, ET, Cat"

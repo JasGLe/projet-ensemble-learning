@@ -13,5 +13,5 @@ D11 Diabetic Retinopathy Debrecen,72,74.0,74.3,74.6,doublons
 D12 Chronic Kidney Disease,100,100.0,100.0,100.0,
 D13 Chronic Kidney Disease (13 var,100,100.0,100.0,100.0,
 D14 Kidney Stone Prediction (urine,100,72.2,72.2,72.2,
-D15 Skin Cancer MNIST: HAM10000 (m,100,72.7,39.4,28.2,doublons fuite par lésion
+D15 Skin Cancer MNIST: HAM10000 (m,100,72.7,75.5,31.3,doublons fuite par lésion
 D16 Dermatology,97,98.6,98.6,98.6,
