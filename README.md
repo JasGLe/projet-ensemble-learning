@@ -22,6 +22,15 @@ L'étude reprend **les 16 jeux de l'article et ses 5 catégories de maladies** (
 | `DATASETS.md` | Fiche de chaque jeu : source, préparation, problèmes relevés |
 | `requirements.txt` | Dépendances Python |
 
+## Principaux résultats
+
+| Phase | Notebook | Résultat principal |
+| --- | --- | --- |
+| 0. Données | 01 | 27 jeux, 5 catégories de l'article + 5 ajoutées. Doublons (D1, D3, D8, D10) et variables qui fuient (D4 `time`, D7 stades, D15 `dx_type`) repérés. |
+| 1. Reproduction | 02 | 14 jeux sur 16 reproduits (écart moyen +0,4 point d'exactitude). Les 100 % de D14 et D15 viennent de l'ordre des lignes. Le stacking ne domine pas. |
+| 2. Améliorations | 03 | Sur données corrigées, seule la gestion du déséquilibre (N3) apporte un gain net : +3,0 points d'exactitude équilibrée (Wilcoxon p = 0,0013), rappel des malades de 72 % à 80 %. |
+| 3. Explicabilité | 04 | Les modèles s'appuient sur des facteurs médicaux connus (2,8 des 3 premières variables sur les jeux de l'article). SHAP retrouve les fuites de l'article. |
+
 ## Installation et exécution (Visual Studio Code)
 
 1. Installer Python 3.10+ et, dans VS Code, les extensions **Python** et **Jupyter**.
@@ -40,7 +49,7 @@ L'étude reprend **les 16 jeux de l'article et ses 5 catégories de maladies** (
 6. Ouvrir ensuite `03_ameliorations.ipynb` et **Run All**. Les résultats sont mis en cache dans `results/03_ameliorations.csv` : seuls les jeux absents du cache sont calculés (≈ 1 à 2 heures pour les 27 jeux sur 4 cœurs, dont la plus grande partie pour HAM10000, AVC, thyroïde et Parkinson). Pour tout recalculer, supprimer `results/03_ameliorations.csv` et `results/03_corrections.csv`.
 7. Ouvrir enfin `04_explicabilite.ipynb` et **Run All** (quelques minutes ; cache dans `results/04_importances.csv` et `results/04_modeles.csv`, à supprimer pour tout recalculer). Il utilise les résultats du notebook 3.
 
-Le notebook doit être lancé depuis le dossier du projet (c'est le cas par défaut dans VS Code) pour que les chemins `data/raw` et `data/processed` soient trouvés.
+Les notebooks doivent être lancés depuis le dossier du projet (c'est le cas par défaut dans VS Code) pour que les chemins `data/raw`, `data/processed` et `results` soient trouvés.
 
 ## Reproductibilité
 
