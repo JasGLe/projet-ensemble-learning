@@ -23,3 +23,7 @@ catboost>=1.2
 
 # Notebook 3 : tests statistiques (Friedman, Nemenyi)
 scikit-posthocs>=0.9
+
+# Notebook 4 : explicabilité
+shap>=0.45
+lime>=0.2
