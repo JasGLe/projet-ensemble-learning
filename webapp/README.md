@@ -4,11 +4,13 @@ Site statique (HTML, CSS, JavaScript), sans étape de construction ni serveur Py
 
 | Page | Contenu |
 |---|---|
-| Accueil | Les 1 022 patients de test du jeu AVC, avant et après la gestion du déséquilibre, avec un seuil à déplacer |
-| Apprendre | Un arbre, un bagging, un boosting ou un stacking entraînés en direct sur deux variables de Pima |
-| Résultats | Article, reproduction et données corrigées ; 240 expériences ; gain par jeu |
-| Explications | Trois fuites à trouver, puis SHAP et permutation pour les 27 jeux |
-| Tester un patient | Prédiction, valeurs SHAP et réglage du seuil pour 6 maladies |
+| Accueil | L'histoire en quatre étapes des 1 022 patients de test du jeu AVC, avec un curseur à déplacer |
+| Comprendre | Un arbre, un bagging, un boosting ou un stacking qui apprennent sous vos yeux sur deux variables de Pima |
+| Résultats | Article, reproduction et données corrigées en trois étapes, puis tous les détails dans des volets |
+| Enquête | Trois variables qui trichent à trouver, puis ce que regarde le modèle (SHAP) pour les 27 jeux |
+| À vous de jouer | Un pronostic sur un vrai patient de test, comparé à celui du modèle, pour 6 maladies |
+
+Les animations sont désactivées si le système demande de réduire les mouvements.
 
 ## Lancer en local
 

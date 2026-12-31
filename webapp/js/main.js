@@ -13,6 +13,7 @@ async function afficher(focus) {
   const nom = PAGES[location.hash.slice(1)] ? location.hash.slice(1) : "accueil", moi = ++tour;
   $$("nav a").forEach((a) => (a.hash === `#${nom}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   const el = document.createElement("div");
+  el.className = "page";
   el.innerHTML = `<p class="attente">Chargement des résultats…</p>`;
   page.replaceChildren(el);
   scrollTo(0, 0);

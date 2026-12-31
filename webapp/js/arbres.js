@@ -29,7 +29,7 @@ function arbre(X, cible, idx, prof, feuille, mini = 5) {
   for (const i of idx) (X[i][mieux.f] <= mieux.t ? G : D).push(i);
   return { ...mieux, g: arbre(X, cible, G, prof - 1, feuille, mini), d: arbre(X, cible, D, prof - 1, feuille, mini) };
 }
-const lire = (a, x) => { while (a.v === undefined) a = x[a.f] <= a.t ? a.g : a.d; return a.v; };
+export const lire = (a, x) => { while (a.v === undefined) a = x[a.f] <= a.t ? a.g : a.d; return a.v; };
 const sig = (z) => 1 / (1 + Math.exp(-z));
 const moyenne = (y) => (idx) => idx.reduce((s, i) => s + y[i], 0) / Math.max(1, idx.length);
 

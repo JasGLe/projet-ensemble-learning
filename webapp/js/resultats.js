@@ -1,4 +1,4 @@
-import { $, $$, charger, choix, nb, pct, signe } from "./outils.js";
+import { $, $$, charger, choix, nb, pct, signe, compter, histoire, quandVisible, suite } from "./outils.js";
 import { JEUX, MODELES, FAMILLES } from "./libelles.js";
 
 const SIX = ["RF", "ET", "Cat", "LGBM", "XGB", "CS"];
@@ -12,63 +12,115 @@ const maxi = (o, i = 0) => Math.max(...Object.values(o).map((v) => v[i]));
 export default async function resultats(el) {
   const R = await charger("resultats"), art = R.jeux.filter((j) => j.id);
   const nom = (j) => JEUX[j.cle][0];
-  const tri = art.map((j) => ({ j, a: Math.max(...Object.values(j.article)), r: maxi(Object.fromEntries(SIX.map((m) => [m, j.n0[m]]))), c: Math.max(...["N1", "N2", "N3", "N4"].map((n) => maxi(j.niveaux[n]))) }));
+  const tri = art.map((j) => ({ j, a: Math.max(...SIX.map((m) => j.article[m])), r: maxi(Object.fromEntries(SIX.map((m) => [m, j.n0[m]]))), c: Math.max(...["N1", "N2", "N3", "N4"].map((n) => maxi(j.niveaux[n]))) }));
+
+  const moy = (q) => tri.reduce((t, l) => t + l[q], 0) / tri.length;
+  const rappel = (j, n) => META.rappel.f(j.niveaux[n]);
+  const tetes = ["Bagging", "Boosting", "Stacking"].map((f) => { const L = R.variantes.filter((v) => v.famille === f); return { f, nous: L.reduce((a, b) => (b.nous > a.nous ? b : a)), art: L.reduce((a, b) => (b.article > a.article ? b : a)) }; });
+  const CENT = { stroke: "AVC", heart_failure: "Insuffisance cardiaque", pima: "Diabète", ilpd: "Foie" };
 
   el.innerHTML = `
+  <section class="bande nuit">
+    <div class="scene-r"><div>
+      <div id="recitR"></div>
+      <div class="moyenne"><b id="moy"></b><span>de réponses justes en moyenne, avec le meilleur modèle de chaque jeu</span></div>
+    </div>
+    <div class="colonnes" id="colonnes" role="group" aria-label="Score de chaque jeu de données">${tri.map(({ j }, i) => `<button type="button" data-c="${j.cle}" style="--i:${i}" aria-label="${nom(j)}"><b></b><span class="tube"><u></u><i></i></span><small>${j.id}</small></button>`).join("")}</div></div>
+    <p class="legende legende-r"><span><i class="pt m"></i>Baisse de 5 points ou plus</span><span><i class="contour"></i>Score de l'article</span><span>Exactitude du meilleur modèle de chaque jeu, en %. Les colonnes partent de 50 %.</span></p>
+    <details class="calcul"><summary>Comment ces moyennes sont-elles calculées ?</summary><p>Pour chaque jeu, nous gardons le meilleur de six modèles (forêt aléatoire, Extra Trees, CatBoost, LightGBM, XGBoost, stacking), chez l'article comme chez nous. La moyenne des 16 jeux passe ainsi de 93 à 87 %. À la dernière étape, ce sont nos meilleurs modèles après correction des données et améliorations.</p><p>Si l'on compare plutôt les 15 méthodes une à une, la moyenne passe de 88 à 85 %, et l'écart sur les 14 jeux proches n'est que de +0,4 point. Un record est plus difficile à retrouver qu'une moyenne.</p></details>
+    <div class="fiche-r" id="fiche" aria-live="polite"></div>
+  </section>
+
   <section class="bande">
-    <div class="intro"><h1>Ce que valent vraiment les scores</h1>
-      <p>Pour chaque jeu : le score annoncé par l'article, celui que nous retrouvons en refaisant l'expérience, puis celui qui reste une fois les données corrigées. Cliquez sur une ligne pour comprendre l'écart.</p></div>
-    <div class="cote"><div>
-      <p class="legende" style="margin:0 0 10px 10px"><span><i class="pt m"></i>Article</span><span><i class="pt s"></i>Notre reproduction</span><span><i class="pt n"></i>Données corrigées</span></p>
-      <div class="lignes" id="bilan"></div>
-      <div class="axe"><div></div><div>${[65, 70, 80, 90, 100].map((v) => `<span style="left:${((v - 65) / 35) * 100}%">${v} %</span>`).join("")}</div></div>
-    </div><aside class="fiche" id="fiche" aria-live="polite"></aside></div>
-    <p class="note" style="margin-top:22px">Meilleure exactitude sur le jeu de test. L'axe commence à 65 %. Quand des points se superposent, les scores sont égaux.</p>
+    <div class="deux"><div class="intro" style="margin:0"><h2>Aucune méthode ne gagne toujours</h2>
+      <p>L'article place le stacking en tête. En refaisant ses expériences, nous trouvons trois familles au coude à coude.</p>
+      <p class="note">Nombre de fois où la meilleure méthode de chaque famille arrive première, sur 96 comparaisons (16 jeux, 6 mesures), ex æquo compris.</p></div>
+    <div class="podium" id="podium">${tetes.map(({ f, nous, art: a }) => `<div><h3>${f}</h3><div class="bar"><i class="a" style="--w:${a.article * 1.5}%"></i>${a.article}</div><div class="bar"><i style="--w:${nous.nous * 1.5}%"></i>${nous.nous}<small>${MODELES[nous.code][0]}</small></div></div>`).join("")}
+      <p class="legende"><span><i class="pt" style="background:#a9b8d6"></i>Dans l'article</span><span><i class="pt s"></i>Dans notre reproduction</span></p></div></div>
   </section>
 
   <section class="bande ciel">
-    <div class="intro"><h2>Aucune famille ne domine</h2><p>L'article conclut que le stacking est le meilleur. Dans notre reproduction, les trois familles se tiennent, et le stacking demande environ dix fois plus de calcul que le boosting.</p></div>
-    <div class="familles" id="familles"></div>
-    <p class="note" style="margin-top:20px">Nombre de fois où chaque méthode obtient le meilleur score, sur 16 jeux et 6 mesures, ex æquo compris.</p>
+    <div class="intro"><h2>Ce qui aide le plus : apprendre les cas rares</h2><p>Sur 100 malades, combien le modèle en repère-t-il ? Comparez avant et après avoir donné plus de poids aux malades.</p></div>
+    <div class="deux"><div>
+      <div class="outils"><div id="cent"></div></div>
+      <div class="outils"><div id="quand"></div></div>
+      <p class="phrase" id="phrase" aria-live="polite"></p>
+      <p class="note">Moyenne de six modèles, sur des patients jamais vus. Le gain n'est pas garanti : pour le foie, les malades sont déjà majoritaires et le rappel baisse.</p>
+    </div>
+    <div class="foule" id="foule" role="img" aria-label="Cent malades, colorés s'ils sont repérés">${Array.from({ length: 100 }, (_, i) => `<svg viewBox="0 0 20 30" style="--i:${i}"><circle cx="10" cy="7" r="5.5"/><path d="M1 29v-6a9 9 0 0 1 18 0v6z"/></svg>`).join("")}</div></div>
   </section>
 
   <section class="bande">
-    <div class="intro"><h2>Les 240 expériences de la reproduction</h2><p>15 méthodes sur 16 jeux. Le meilleur score de chaque ligne est souligné. Survolez une case pour comparer avec l'article.</p></div>
-    <div class="outils"><div id="vue"></div><label id="lMetr">Mesure <select id="metr">${Object.entries(METR).map(([i, t]) => `<option value="${i}">${t}</option>`).join("")}</select></label></div>
-    <table class="carte" id="carte"></table>
-  </section>
-
-  <section class="bande nuit">
-    <div class="intro"><h2>Gérer le déséquilibre est ce qui aide le plus</h2><p>Sur les données corrigées, nous avons testé trois améliorations. Chaque ligne montre le passage du modèle de départ au modèle qui tient compte de la rareté des malades.</p></div>
-    <div class="outils"><div id="mesure"></div></div>
-    <div class="cote"><div>
-      <p class="legende" style="margin:0 0 10px 10px"><span><i class="pt s"></i>Départ</span><span><i class="pt m"></i>Déséquilibre géré</span></p>
-      <div class="lignes" id="gains"></div>
-      <div class="axe"><div></div><div>${[0, 25, 50, 75, 100].map((v) => `<span style="left:${v}%">${v} %</span>`).join("")}</div></div>
-      <p class="note" id="noteG" style="margin-top:14px"></p>
-    </div><aside class="fiche" id="ficheG" aria-live="polite"></aside></div>
-    <div class="verdicts">
+    <div class="intro"><h2>Tous les détails</h2><p>Pour vérifier nos chiffres ou préparer vos questions.</p></div>
+    <details class="plus"><summary>Les 15 méthodes, une par une</summary>
+      <div class="familles" id="familles"></div>
+      <p class="note" style="margin-top:20px">Nombre de premières places sur 16 jeux et 6 mesures, ex æquo compris. Le stacking demande environ dix fois plus de calcul que le boosting.</p>
+    </details>
+    <details class="plus"><summary>Les 240 expériences de la reproduction</summary>
+      <p class="note" style="margin-bottom:16px">15 méthodes sur 16 jeux. Le meilleur score de chaque ligne est souligné. Survolez une case pour comparer avec l'article.</p>
+      <div class="outils"><div id="vue"></div><label id="lMetr">Mesure <select id="metr">${Object.entries(METR).map(([i, t]) => `<option value="${i}">${t}</option>`).join("")}</select></label></div>
+      <table class="carte" id="carte"></table>
+    </details>
+    <details class="plus"><summary>Nos trois améliorations, sur les 27 jeux</summary>
+      <div class="verdicts">
       <div><b>+0,4 point</b><h3>Mieux régler les modèles</h3><p>Écart trop faible pour conclure (p = 0,073).</p></div>
       <div class="oui"><b>+3,0 points</b><h3>Gérer le déséquilibre</h3><p>19 jeux sur 27 progressent, 3 reculent (p = 0,0013). À nuancer, voir ci-dessous.</p></div>
       <div><b>+1,6 point</b><h3>Combiner encore plus de modèles</h3><p>Pas de gain démontré (p = 0,35).</p></div>
     </div>
-    <div class="intro" style="margin:32px 0 0"><h3>Ce gain est-il solide ?</h3><p>Ces trois gains comparent les meilleurs modèles, choisis sur le jeu de test, ce qui est optimiste. En moyenne sur les six modèles, gérer le déséquilibre rapporte encore +3,2 points (p = 0,001). Mais si l'on choisit le modèle par validation croisée, le gain est d'environ +2,3 points et n'est plus significatif (p supérieur à 0,1).</p></div>
+    <div class="intro" style="margin:32px 0 0;max-width:none"><h3>Ce gain est-il solide ?</h3><p>Ces trois gains comparent les meilleurs modèles, choisis sur le jeu de test, ce qui est optimiste. En moyenne sur les six modèles, gérer le déséquilibre rapporte encore +3,2 points (p = 0,001). Mais si l'on choisit le modèle par validation croisée, le gain est d'environ +2,3 points et n'est plus significatif (p supérieur à 0,1).</p></div>
     <p class="note" style="margin-top:22px">Gain moyen d'exactitude équilibrée par rapport au départ, sur 27 jeux. Test de Wilcoxon apparié, unilatéral.</p>
-  </section>`;
+      <div class="outils" style="margin-top:34px"><div id="mesure"></div></div>
+      <div class="cote"><div>
+        <p class="legende" style="margin:0 0 10px 10px"><span><i class="pt s"></i>Départ</span><span><i class="pt m"></i>Déséquilibre géré</span></p>
+        <div class="lignes" id="gains"></div>
+        <div class="axe"><div></div><div>${[0, 25, 50, 75, 100].map((v) => `<span style="left:${v}%">${v} %</span>`).join("")}</div></div>
+        <p class="note" id="noteG" style="margin-top:14px"></p>
+      </div><aside class="fiche" id="ficheG" aria-live="polite"></aside></div>
+    </details>
+  </section>
+  ${suite("explications", "Suite : l'enquête", "D'où venaient les scores proches de 100 % ?")}`;
 
-  // ---- article, reproduction, correction
-  const x = (v) => ((v - 65) / 35) * 100;
-  $("#bilan", el).innerHTML = tri.map(({ j, a, r, c }) => `<button class="ligne" data-c="${j.cle}" aria-pressed="false"><span><small>${j.id}</small>${nom(j)}</span><span class="rail"><u style="left:${x(Math.min(a, r, c))}%;width:${x(Math.max(a, r, c)) - x(Math.min(a, r, c))}%"></u><i style="left:${x(a)}%;background:var(--rose)"></i><i style="left:${x(r)}%;background:var(--bleu)"></i><i style="left:${x(c)}%;background:var(--encre)"></i></span></button>`).join("");
-  const fiche = (cle) => {
-    const { j, a, r, c } = tri.find((t) => t.j.cle === cle);
-    $$("#bilan .ligne", el).forEach((b) => b.setAttribute("aria-pressed", b.dataset.c === cle));
-    $("#fiche", el).innerHTML = `<div><h3>${nom(j)}</h3><p class="note">${j.cat}, ${nb(j.n, 0)} lignes, ${j.p} variables</p></div>
-      <p>${JEUX[cle][1]}</p>
-      <dl><dt><i class="pt m"></i>Article</dt><dd>${pct(a, 0)}</dd><dt><i class="pt s"></i>Notre reproduction</dt><dd>${pct(r)}</dd><dt><i class="pt n"></i>Données corrigées</dt><dd>${pct(c)}</dd></dl>
-      <p class="note">Évalué sur ${nb(j.corr.n_test, 0)} patients de test après correction. Sur ce jeu, un patient pèse ${nb(100 / j.corr.n_test, 1)} point${100 / j.corr.n_test >= 2 ? "s" : ""}.</p>`;
+  // ---- l'histoire en trois temps : article, reproduction, données corrigées
+  let temps = 0, ouvert = null;
+  const Q = ["a", "r", "c"], haut = (v) => Math.max(3, ((v - 50) / 50) * 100);
+  const colonnes = () => {
+    $$("#colonnes button", el).forEach((b, i) => {
+      const t = tri[i], v = t[Q[temps]], avant = temps ? t[Q[temps - 1]] : v;
+      $("i", b).style.height = `${haut(v)}%`;
+      $("u", b).style.height = `${haut(t.a)}%`;
+      b.classList.toggle("chute", avant - v >= 5);
+      compter($("b", b), v);
+      b.setAttribute("aria-label", `${nom(t.j)}, ${pct(v, 0)}`);
+    });
+    compter($("#moy", el), moy(Q[temps]), (v) => pct(v, 0));
   };
-  $("#bilan", el).onclick = (e) => { const b = e.target.closest(".ligne"); if (b) fiche(b.dataset.c); };
-  fiche("heart_1025");
+  const fiche = () => {
+    const t = tri.find((q) => q.j.cle === ouvert);
+    $$("#colonnes button", el).forEach((b) => b.setAttribute("aria-pressed", b.dataset.c === ouvert));
+    $("#fiche", el).innerHTML = t ? `<div class="entre"><h3>${nom(t.j)}</h3><p>${JEUX[ouvert][1]}</p></div><dl><div><dt>Article</dt><dd>${pct(t.a, 0)}</dd></div><div><dt>Refait par nous</dt><dd>${pct(t.r, 0)}</dd></div><div><dt>Données corrigées</dt><dd>${pct(t.c, 0)}</dd></div></dl>` : `<p>Cliquez sur une colonne pour savoir ce qui s'est passé dans ce jeu de données.</p>`;
+  };
+  $("#colonnes", el).onclick = (e) => { const b = e.target.closest("button"); if (b) { ouvert = b.dataset.c === ouvert ? null : b.dataset.c; fiche(); } };
+  fiche();
+  histoire($("#recitR", el), [
+    { titre: "L'article annonce des scores superbes", texte: `Chaque colonne est un jeu de données médical. ${tri.filter((t) => t.a >= 99).length} sur 16 atteignent 99 ou 100 %. Presque trop beau.`, suite: "Refaire" },
+    { titre: "Nous refaisons l'expérience", texte: "Les calculs rénaux (D14) et la peau (D15) s'effondrent : ils causent à eux seuls les deux tiers de la baisse. En moyenne, les 14 autres jeux restent proches de l'article.", suite: "Corriger" },
+    { titre: "Puis nous corrigeons les données", texte: "Patients en double, réponses cachées dans les variables : 8 scores sur 16 étaient gonflés. Voici ce que valent vraiment les modèles." },
+  ], (i) => { temps = i; colonnes(); }, "h1");
+
+  quandVisible($("#podium", el), () => $("#podium", el).classList.add("vu"));
+
+  // ---- cent malades
+  let qui = "stroke", quand = "N1";
+  const foule = () => {
+    const j = R.jeux.find((q) => q.cle === qui), v = Math.round(rappel(j, quand));
+    $$("#foule svg", el).forEach((s, i) => s.classList.toggle("vu", i < v));
+    $("#phrase", el).innerHTML = `<b></b> malades repérés sur 100`;
+    const b = $("#phrase b", el); b._val = foule.v ?? 0; foule.v = v; compter(b, v);
+  };
+  choix($("#cent", el), Object.entries(CENT), qui, (v) => { qui = v; foule(); });
+  const boutonsQuand = () => choix($("#quand", el), [["N1", "Avant"], ["N3", "Après"]], quand, (v) => { quand = v; foule(); });
+  boutonsQuand(); foule();
+  quandVisible($("#foule", el), () => setTimeout(() => { if (quand === "N1") { quand = "N3"; boutonsQuand(); foule(); } }, 900), 0.6);
 
   // ---- familles
   $("#familles", el).innerHTML = Object.entries(FAMILLES).map(([f, t]) => `<div><h3>${f}</h3><p>${t}</p>${R.variantes.filter((v) => v.famille === f).map((v) => `<div class="double" data-info="<b>${MODELES[v.code][0]}</b><br>${MODELES[v.code][1]}<br>Calcul : ${nb(v.temps, 0)} s pour 16 jeux" tabindex="0"><span>${MODELES[v.code][0]}</span><div><div class="bar"><i style="width:${v.nous * 1.5}%"></i>${v.nous}</div><div class="bar"><i class="a" style="width:${v.article * 1.5}%"></i>${v.article}</div></div></div>`).join("")}</div>`).join("")
