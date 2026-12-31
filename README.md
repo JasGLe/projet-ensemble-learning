@@ -20,6 +20,7 @@ L'étude reprend **les 16 jeux de l'article et ses 5 catégories de maladies** (
 | `data/raw/` | Fichiers bruts des 27 jeux : les 18 d'origine (téléchargés automatiquement s'ils manquent) et les 9 jeux de l'article préfixés `dNN_` (Kaggle / UCI, téléchargés à la main et versionnés) |
 | `data/processed/` | Jeux nettoyés avec découpage train/test figé, `metadonnees.json` (rôles des colonnes, catégorie de maladie, identifiant D1–D16 de l'article, variables fuyantes), `meta_caracteristiques.csv` (générés par le notebook) |
 | `DATASETS.md` | Fiche de chaque jeu : source, préparation, problèmes relevés |
+| `webapp/` | Application web interactive : résultats, atelier d'apprentissage, explications et test de patients (voir `webapp/README.md`) |
 | `requirements.txt` | Dépendances Python |
 
 ## Principaux résultats
